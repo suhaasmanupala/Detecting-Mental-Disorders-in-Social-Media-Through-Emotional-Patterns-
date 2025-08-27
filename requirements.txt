@@ -1,0 +1,7 @@
+flask==2.0.1
+torch==1.9.0
+transformers==4.20.1
+pillow==9.1.1
+matplotlib==3.4.3
+numpy==1.21.0
+flask-cors==3.0.10

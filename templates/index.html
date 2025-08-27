@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mental Disorders Detection - AI-powered mental health analysis through text, images, and symptoms.">
+    <title>Mental Disorders Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" href="/title image.jpg" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <h2>Mental Disorders Detection</h2>
+        </div>
+        <ul class="navbar-links" id="navbarLinks">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#symptom-checker" class="nav-link">Symptom Checker</a></li>
+            <li><a href="#mood-tracker" class="nav-link">Mood Tracker</a></li>
+            <li><a href="#analysis" class="nav-link">Analyze</a></li>
+            <li><a href="{{ url_for('disorders') }}" class="nav-link">Disorders</a></li>
+            <li><a href="#doctors" class="nav-link">Doctors</a></li>
+            <li><a href="#reference" class="nav-link">Conditions</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li>
+                <button id="themeToggle" class="theme-toggle" aria-label="Switch to light mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="navbar-toggle" id="navbarToggle" role="button" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="stars">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+        </div>
+        <h1 class="typewriter">Mental Disorders Detection</h1>
+        <p class="typewriter">Analyze your mental health With AI</p>
+        <svg class="line-animation" viewBox="0 0 1200 10" preserveAspectRatio="none">
+            <path d="M0,5 H1200" stroke="#0077b6" stroke-width="2" fill="none"/>
+        </svg>
+    </section>
+
+    <!-- Symptom Checker Section -->
+    <section id="symptom-checker" class="section symptom-checker">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">Symptom Checker</h2>
+            <p class="section-intro">Answer a few questions to understand your mental health.</p>
+            <div id="symptomForm" class="tab animate-on-scroll">
+                <div id="progressBar">
+                    <svg class="progress-line" viewBox="0 0 100 2">
+                        <path d="M0,1 H100" stroke="#0077b6" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div id="question"></div>
+                <div id="options"></div>
+                <button id="backQuestion" class="gradient-btn" style="display: none;">Back</button>
+                <button id="nextQuestion" class="gradient-btn">Next</button>
+            </div>
+            <div id="symptomResults" class="results animate-on-scroll" role="region" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Mood Tracker Section -->
+    <section id="mood-tracker" class="section mood-tracker">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">Track Your Mood</h2>
+            <p class="section-intro">Log your daily mood to monitor emotional patterns over time.</p>
+            <form id="moodForm" class="animate-on-scroll">
+                <select id="moodSelect" required aria-label="Select your mood">
+                    <option value="">Select Mood</option>
+                    <option value="Happy">Happy</option>
+                    <option value="Sad">Sad</option>
+                    <option value="Anxious">Anxious</option>
+                    <option value="Angry">Angry</option>
+                    <option value="Calm">Calm</option>
+                    <option value="Stressed">Stressed</option>
+                    <option value="Excited">Excited</option>
+                </select>
+                <textarea id="moodNote" placeholder="Add a note (optional)" aria-label="Mood note"></textarea>
+                <button type="submit" class="gradient-btn">Submit Mood</button>
+                <button type="button" id="clearMoodHistory" class="gradient-btn">Clear History</button>
+            </form>
+            <div id="moodHistory" class="results animate-on-scroll" role="region" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Analysis Section -->
+    <section id="analysis" class="section">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">Analyze Your Mental Health</h2>
+            <div class="tab" role="region" aria-label="Text Analysis">
+                <h3>Text Analysis</h3>
+                <textarea id="textInput" rows="5" placeholder="Describe your feelings or thoughts here (e.g., 'I've been feeling low lately...')" aria-label="Enter your thoughts or feelings"></textarea>
+                <button id="analyzeTextBtn" class="gradient-btn" aria-label="Analyze Text Input">Analyze Text</button>
+            </div>
+            <div class="tab" role="region" aria-label="Image Analysis">
+                <h3>Image Analysis</h3>
+                <input type="file" id="imageInput" accept="image/*" aria-label="Upload an image for analysis">
+                <button id="analyzeImageBtn" class="gradient-btn" aria-label="Analyze Image Input">Analyze Image</button>
+            </div>
+            <div id="results" class="results animate-on-scroll" role="region" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="section">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">Mental Health Specialists in Telangana</h2>
+            <div class="doctors-list">
+                <div class="doctor-card" data-condition="Depression">
+                    <h3>Depression</h3>
+                    <p><strong>Dr. Anjali Rao</strong><br>MD (Psychiatry), Apollo Hospitals, Hyderabad<br>Contact: +91-40-23607777<br>Specializes in cognitive behavioral therapy for depression.</p>
+                </div>
+                <div class="doctor-card" data-condition="Anxiety">
+                    <h3>Anxiety</h3>
+                    <p><strong>Dr. Vikram Sharma</strong><br>DM (Psychiatry), Yashoda Hospitals, Secunderabad<br>Contact: +91-40-45674567<br>Expert in anxiety disorders and mindfulness-based treatments.</p>
+                </div>
+                <div class="doctor-card" data-condition="Bipolar Disorder">
+                    <h3>Bipolar Disorder</h3>
+                    <p><strong>Dr. Priya Reddy</strong><br>MD (Psychiatry), Care Hospitals, Banjara Hills<br>Contact: +91-40-30418888<br>Specializes in mood stabilization and bipolar management.</p>
+                </div>
+                <div class="doctor-card" data-condition="PTSD">
+                    <h3>PTSD</h3>
+                    <p><strong>Dr. Sanjay Kumar</strong><br>MD (Psychiatry), KIMS Hospitals, Hyderabad<br>Contact: +91-40-44885000<br>Expert in trauma-focused therapy and PTSD recovery.</p>
+                </div>
+                <div class="doctor-card" data-condition="OCD">
+                    <h3>OCD</h3>
+                    <p><strong>Dr. Meena Gupta</strong><br>MD (Psychiatry), Continental Hospitals, Hyderabad<br>Contact: +91-40-67000000<br>Specializes in exposure and response prevention for OCD.</p>
+                </div>
+                <div class="doctor-card" data-condition="ADHD">
+                    <h3>ADHD</h3>
+                    <p><strong>Dr. Rajesh Kumar</strong><br>MD (Psychiatry), Star Hospitals, Hyderabad<br>Contact: +91-40-44777777<br>Expert in behavioral therapy for ADHD.</p>
+                </div>
+                <div class="doctor-card" data-condition="Schizophrenia">
+                    <h3>Schizophrenia</h3>
+                    <p><strong>Dr. Lakshmi Nair</strong><br>DM (Psychiatry), Sunshine Hospitals, Secunderabad<br>Contact: +91-40-44550000<br>Specializes in antipsychotic management.</p>
+                </div>
+                <div class="doctor-card" data-condition="Eating Disorder">
+                    <h3>Eating Disorder</h3>
+                    <p><strong>Dr. Arjun Patel</strong><br>MD (Psychiatry), Rainbow Hospitals, Hyderabad<br>Contact: +91-40-42417777<br>Expert in nutritional counseling and therapy.</p>
+                </div>
+                <div class="doctor-card" data-condition="Personality Disorder">
+                    <h3>Personality Disorder</h3>
+                    <p><strong>Dr. Sneha Desai</strong><br>MD (Psychiatry), Medicover Hospitals, Hyderabad<br>Contact: +91-40-68334455<br>Specializes in dialectical behavior therapy.</p>
+                </div>
+                <div class="doctor-card" data-condition="Healthy Mood">
+                    <h3>General Mental Health</h3>
+                    <p><strong>Dr. Anil Verma</strong><br>MD (Psychiatry), Global Hospitals, Hyderabad<br>Contact: +91-40-30699999<br>Focuses on preventive mental health strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reference Images Section -->
+    <section id="reference" class="section reference-gallery">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">Mental Health Conditions</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="/static/images/depression.jpeg" alt="Depression illustration" onerror="this.src='https://via.placeholder.com/250x200/0077b6/ffffff?text=Depression';">
+                    <p>Depression</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/anxiety.jpeg" alt="Anxiety illustration" onerror="this.src='https://via.placeholder.com/250x200/023e8a/ffffff?text=Anxiety';">
+                    <p>Anxiety</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/bipolar.jpeg" alt="Bipolar Disorder illustration" onerror="this.src='https://via.placeholder.com/250x200/48cae4/ffffff?text=Bipolar+Disorder';">
+                    <p>Bipolar Disorder</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/ptsd.jpeg" alt="PTSD illustration" onerror="this.src='https://via.placeholder.com/250x200/0096c7/ffffff?text=PTSD';">
+                    <p>PTSD</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/ocd.jpeg" alt="OCD illustration" onerror="this.src='https://via.placeholder.com/250x200/00b4d8/ffffff?text=OCD';">
+                    <p>OCD</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/adhd.jpeg" alt="ADHD illustration" onerror="this.src='https://via.placeholder.com/250x200/90e0ef/ffffff?text=ADHD';">
+                    <p>ADHD</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/schizophrenia.jpeg" alt="Schizophrenia illustration" onerror="this.src='https://via.placeholder.com/250x200/03045e/ffffff?text=Schizophrenia';">
+                    <p>Schizophrenia</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/eating disorder.jpeg" alt="Eating Disorder illustration" onerror="this.src='https://via.placeholder.com/250x200/caf0f8/ffffff?text=Eating+Disorder';">
+                    <p>Eating Disorder</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/personality disorder.jpeg" alt="Personality Disorder illustration" onerror="this.src='https://via.placeholder.com/250x200/ade8f4/ffffff?text=Personality+Disorder';">
+                    <p>Personality Disorder</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="/static/images/healthy.jpeg" alt="Healthy Mood illustration" onerror="this.src='https://via.placeholder.com/250x200/e6f0fa/ffffff?text=Healthy+Mood';">
+                    <p>Healthy Mood</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">About Us</h2>
+            <p class="section-intro">Mental Disorders Detection is an AI-powered platform designed to help individuals understand their mental health through symptom checking, mood tracking, and advanced text and image analysis. Our mission is to provide accessible tools and resources to support mental well-being.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-intro">Reach out for support or inquiries.</p>
+            <p>Email: <a href="mailto:support@mentalhealth.ai">luckymanupala@gmail.com</a></p>
+            <p>Phone: +91-9110555387</p>
+            <p>Address: Hyderabad, Telangana, India</p>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

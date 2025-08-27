@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mental Disorders Detection - Learn about mental health disorders and remedies.">
+    <title>Mental Disorders Detection - Disorders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <h2>Mental Disorders Detection</h2>
+        </div>
+        <ul class="navbar-links" id="navbarLinks">
+            <li><a href="{{ url_for('index') }}#home" class="nav-link">Home</a></li>
+            <li><a href="{{ url_for('index') }}#symptom-checker" class="nav-link">Symptom Checker</a></li>
+            <li><a href="{{ url_for('index') }}#mood-tracker" class="nav-link">Mood Tracker</a></li>
+            <li><a href="{{ url_for('index') }}#analysis" class="nav-link">Analyze</a></li>
+            <li><a href="{{ url_for('disorders') }}" class="nav-link active">Disorders</a></li>
+            <li><a href="{{ url_for('index') }}#doctors" class="nav-link">Doctors</a></li>
+            <li><a href="{{ url_for('index') }}#reference" class="nav-link">Conditions</a></li>
+            <li><a href="{{ url_for('index') }}#about" class="nav-link">About</a></li>
+            <li><a href="{{ url_for('index') }}#contact" class="nav-link">Contact</a></li>
+            <li>
+                <button id="themeToggle" class="theme-toggle" aria-label="Switch to light mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+        <div class="navbar-toggle" id="navbarToggle" role="button" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Disorders Section -->
+    <section id="disorders" class="section disorders-section">
+        <div class="container animate-on-scroll">
+            <svg class="line-animation" viewBox="0 0 1200 10" preserveAspectRatio="none">
+                <path d="M0,5 H1200" stroke="#0077b6" stroke-width="2" fill="none"/>
+            </svg>
+            <h2 class="section-title">Mental Health Disorders</h2>
+            <p class="section-intro">Explore common mental health disorders, their symptoms, and recommended remedies to better understand your emotional well-being.</p>
+
+            <!-- Depression -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/depression.jpeg" alt="Depression illustration" onerror="this.src='https://via.placeholder.com/180x180/0077b6/ffffff?text=Depression';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Depression</h3>
+                    <p>Depression is a mood disorder causing persistent sadness and loss of interest in activities.</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Persistent sadness or hopelessness</li>
+                        <li>Loss of interest in hobbies or activities</li>
+                        <li>Fatigue or low energy</li>
+                        <li>Difficulty sleeping or oversleeping</li>
+                        <li>Changes in appetite or weight</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://988lifeline.org/" target="_blank" rel="noopener">National Suicide Prevention Lifeline</a> (1-800-273-8255)</li>
+                        <li><a href="https://www.headspace.com/" target="_blank" rel="noopener">Practice daily mindfulness meditation</a></li>
+                        <li><a href="https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral" target="_blank" rel="noopener">Cognitive Behavioral Therapy resources</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Anxiety -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/anxiety.jpeg" alt="Anxiety illustration" onerror="this.src='https://via.placeholder.com/180x180/023e8a/ffffff?text=Anxiety';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Anxiety</h3>
+                    <p>Anxiety disorders involve excessive worry or fear that interferes with daily life.</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Excessive worry or nervousness</li>
+                        <li>Restlessness or feeling on edge</li>
+                        <li>Racing heart or sweating</li>
+                        <li>Trouble concentrating</li>
+                        <li>Sleep disturbances</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://adaa.org/" target="_blank" rel="noopener">Anxiety and Depression Association of America</a> (1-240-485-1001)</li>
+                        <li><a href="https://www.anxietycanada.com/learn-about-anxiety/relaxation" target="_blank" rel="noopener">Deep breathing exercises</a></li>
+                        <li><a href="https://www.umassmed.edu/cfm/" target="_blank" rel="noopener">Mindfulness-Based Stress Reduction</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bipolar Disorder -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/bipolar.jpeg" alt="Bipolar Disorder illustration" onerror="this.src='https://via.placeholder.com/180x180/48cae4/ffffff?text=Bipolar+Disorder';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Bipolar Disorder</h3>
+                    <p>Bipolar disorder causes extreme mood swings, including manic and depressive episodes.</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Mania: High energy, euphoria, or irritability</li>
+                        <li>Depression: Sadness, hopelessness</li>
+                        <li>Rapid mood changes</li>
+                        <li>Impulsive behavior during manic episodes</li>
+                        <li>Difficulty maintaining relationships</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://www.dbsalliance.org/" target="_blank" rel="noopener">Depression and Bipolar Support Alliance</a> (1-800-826-3632)</li>
+                        <li><a href="https://www.daylio.net/" target="_blank" rel="noopener">Mood tracking apps</a></li>
+                        <li><a href="https://www.nami.org/About-Mental-Illness/Mental-Health-Conditions/Bipolar-Disorder" target="_blank" rel="noopener">Structured daily routines</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PTSD -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/ptsd.jpeg" alt="PTSD illustration" onerror="this.src='https://via.placeholder.com/180x180/0096c7/ffffff?text=PTSD';">
+                </div>
+                <div class="disorder-content">
+                    <h3>PTSD</h3>
+                    <p>Post-Traumatic Stress Disorder develops after experiencing or witnessing a traumatic event.</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Flashbacks or nightmares</li>
+                        <li>Avoidance of trauma-related triggers</li>
+                        <li>Hypervigilance or exaggerated startle response</li>
+                        <li>Feelings of guilt or shame</li>
+                        <li>Difficulty sleeping</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://www.ptsd.va.gov/" target="_blank" rel="noopener">National Center for PTSD</a> (1-800-273-8255)</li>
+                        <li><a href="https://www.ptsduk.org/grounding-techniques/" target="_blank" rel="noopener">Grounding techniques</a></li>
+                        <li><a href="https://www.apa.org/ptsd-guideline/treatments" target="_blank" rel="noopener">Trauma-focused therapy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- OCD -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/ocd.jpeg" alt="OCD illustration" onerror="this.src='https://via.placeholder.com/180x180/00b4d8/ffffff?text=OCD';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Obsessive-Compulsive Disorder (OCD)</h3>
+                    <p>OCD involves intrusive thoughts (obsessions) and repetitive behaviors (compulsions).</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Unwanted, intrusive thoughts</li>
+                        <li>Repetitive behaviors or rituals</li>
+                        <li>Anxiety when unable to perform rituals</li>
+                        <li>Excessive checking or cleaning</li>
+                        <li>Time-consuming compulsions</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://iocdf.org/" target="_blank" rel="noopener">International OCD Foundation</a> (1-617-973-5801)</li>
+                        <li><a href="https://iocdf.org/about-ocd/ocd-treatment/" target="_blank" rel="noopener">Exposure and Response Prevention therapy</a></li>
+                        <li><a href="https://www.mindful.org/using-mindfulness-for-ocd/" target="_blank" rel="noopener">Mindfulness for OCD</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ADHD -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/adhd.jpeg" alt="ADHD illustration" onerror="this.src='https://via.placeholder.com/180x180/90e0ef/ffffff?text=ADHD';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Attention-Deficit/Hyperactivity Disorder (ADHD)</h3>
+                    <p>ADHD affects attention, impulse control, and hyperactivity, impacting daily functioning.</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Difficulty focusing or sustaining attention</li>
+                        <li>Impulsive behavior or decision-making</li>
+                        <li>Restlessness or hyperactivity</li>
+                        <li>Disorganization or forgetfulness</li>
+                        <li>Frequent interruptions in conversations</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://chadd.org/" target="_blank" rel="noopener">CHADD (Children and Adults with ADHD)</a> (1-301-306-7070)</li>
+                        <li><a href="https://www.additudemag.com/adhd-apps-tools/" target="_blank" rel="noopener">Organizational tools and apps</a></li>
+                        <li><a href="https://www.cdc.gov/ncbddd/adhd/treatment.html" target="_blank" rel="noopener">Behavioral therapy for ADHD</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Schizophrenia -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/Schizophrenia.jpeg" alt="Schizophrenia illustration" onerror="this.src='https://via.placeholder.com/180x180/03045e/ffffff?text=Schizophrenia';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Schizophrenia</h3>
+                    <p>Schizophrenia is a severe mental disorder affecting thought, perception, and behavior.</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Hallucinations (e.g., hearing voices)</li>
+                        <li>Delusions or false beliefs</li>
+                        <li>Disorganized thinking or speech</li>
+                        <li>Lack of motivation or emotion</li>
+                        <li>Social withdrawal</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://www.nami.org/" target="_blank" rel="noopener">National Alliance on Mental Illness</a> (1-800-950-6264)</li>
+                        <li><a href="https://www.nimh.nih.gov/health/topics/schizophrenia" target="_blank" rel="noopener">Antipsychotic medication management</a></li>
+                        <li><a href="https://www.nami.org/About-Mental-Illness/Mental-Health-Conditions/Schizophrenia" target="_blank" rel="noopener">Cognitive Behavioral Therapy for psychosis</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Eating Disorder -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/eating disorder.jpeg" alt="Eating Disorder illustration" onerror="this.src='https://via.placeholder.com/180x180/caf0f8/ffffff?text=Eating+Disorder';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Eating Disorder</h3>
+                    <p>Eating disorders involve unhealthy eating behaviors, such as anorexia, bulimia, or binge-eating.</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Extreme weight loss or gain</li>
+                        <li>Preoccupation with food or body image</li>
+                        <li>Binge eating or purging behaviors</li>
+                        <li>Feeling out of control during eating</li>
+                        <li>Fatigue or dizziness</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://www.nationaleatingdisorders.org/" target="_blank" rel="noopener">National Eating Disorders Association</a> (1-800-931-2237)</li>
+                        <li><a href="https://www.nationaleatingdisorders.org/help-support" target="_blank" rel="noopener">Nutritional counseling</a></li>
+                        <li><a href="https://www.apa.org/topics/eating-disorders/treatment" target="_blank" rel="noopener">Cognitive Behavioral Therapy for eating disorders</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Personality Disorder -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/personality disorder.jpeg" alt="Personality Disorder illustration" onerror="this.src='https://via.placeholder.com/180x180/ade8f4/ffffff?text=Personality+Disorder';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Personality Disorder</h3>
+                    <p>Personality disorders involve rigid, unhealthy patterns of thinking and behavior.</p>
+                    <h4>Symptoms</h4>
+                    <ul>
+                        <li>Difficulty maintaining relationships</li>
+                        <li>Extreme emotional reactions</li>
+                        <li>Impulsivity or unstable self-image</li>
+                        <li>Chronic feelings of emptiness</li>
+                        <li>Paranoia or distrust of others</li>
+                    </ul>
+                    <h4>Remedies</h4>
+                    <ul>
+                        <li><a href="https://www.mhanational.org/" target="_blank" rel="noopener">Mental Health America</a> (1-800-969-6642)</li>
+                        <li><a href="https://www.psychologytoday.com/us/therapy-types/dialectical-behavior-therapy" target="_blank" rel="noopener">Dialectical Behavior Therapy</a></li>
+                        <li><a href="https://www.nami.org/Support-Education/Support-Groups" target="_blank" rel="noopener">Support groups for personality disorders</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Healthy Mood -->
+            <div class="disorder-card animate-on-scroll">
+                <div class="disorder-image">
+                    <img src="/static/images/healthy mood.jpeg" alt="Healthy Mood illustration" onerror="this.src='https://via.placeholder.com/180x180/e6f0fa/ffffff?text=Healthy+Mood';">
+                </div>
+                <div class="disorder-content">
+                    <h3>Healthy Mood</h3>
+                    <p>A healthy mood involves emotional stability and resilience to life’s challenges.</p>
+                    <h4>Characteristics</h4>
+                    <ul>
+                        <li>Balanced emotional responses</li>
+                        <li>Engagement in daily activities</li>
+                        <li>Good sleep and energy levels</li>
+                        <li>Positive relationships</li>
+                        <li>Ability to cope with stress</li>
+                    </ul>
+                    <h4>Maintenance Strategies</h4>
+                    <ul>
+                        <li><a href="https://www.mhanational.org/" target="_blank" rel="noopener">Mental Health America</a> (1-800-969-6642)</li>
+                        <li><a href="https://greatergood.berkeley.edu/article/item/how_gratitude_changes_you_and_your_brain" target="_blank" rel="noopener">Daily gratitude journaling</a></li>
+                        <li><a href="https://www.mentalhealth.org.uk/" target="_blank" rel="noopener">Preventive mental health strategies</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
